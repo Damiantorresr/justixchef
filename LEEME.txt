@@ -1,0 +1,29 @@
+REPO: justixchef
+URL final: https://damiantorresr.github.io/justixchef/
+
+QUE SUBIR
+  Todo el contenido de esta carpeta, SIN la carpeta justixchef en si.
+  O sea, en la raiz del repo tiene que quedar:
+
+      index.html
+      img/justixchef_logo.png
+      img/bienvenida.jpg
+      img/idiomas.jpg
+      img/receta.jpg
+      img/receta.mp4
+      img/receta_poster.jpg
+
+  (este LEEME.txt podes borrarlo o dejarlo, da igual)
+
+PASOS
+  1. github.com  ->  New repository
+  2. Nombre EXACTO: justixchef     (publico)
+  3. Add file -> Upload files -> arrastra index.html y la carpeta img
+  4. Commit changes
+  5. Settings -> Pages -> Source: Deploy from a branch
+     Branch: main  /  (root)  -> Save
+  6. Esperar 1-2 minutos y abrir la URL de arriba
+
+OJO
+  El nombre del repo tiene que ser exactamente "justixchef", en minusculas.
+  La pagina de politica de privacidad enlaza a esa direccion.

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JustixChef · Laboratorios Zorion</title>
+<meta name="description" content="A crocodile chef who writes your recipe. A native C++ engine picks the angle, so the same ingredients never give you the same dish twice. Eleven languages, on your phone.">
+<meta property="og:title" content="JustixChef · Laboratorios Zorion">
+<meta property="og:description" content="A crocodile chef who writes your recipe. Native C++ engine, eleven languages, your recipe book never leaves your phone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://damiantorresr.github.io/justixchef/img/justixchef_logo.png">
+<link rel="icon" href="img/justixchef_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050507; --ink:#f4f3f0; --muted:#8a8a96;
+    --line:rgba(255,255,255,.08);
+    --gold-a:#E7C03A; --gold-b:#CFAE52; --gold-c:#C9A84C;
+    --croc:#5FB73F;
+    --display:'Fraunces',serif; --body:'Manrope',sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:
+      radial-gradient(60% 50% at 78% 6%, rgba(231,192,58,.08), transparent 60%),
+      radial-gradient(45% 40% at 10% 34%, rgba(95,183,63,.055), transparent 62%),
+      radial-gradient(55% 50% at 50% 112%, rgba(201,168,76,.05), transparent 60%);
+      pointer-events:none;z-index:0}
+  body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 28px}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0}
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+  nav .back{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted);text-decoration:none;transition:color .3s}
+  nav .back:hover{color:var(--ink)}
+
+  header{padding:7vh 0 5vh}
+  .hero-logo{width:150px;height:150px;object-fit:contain;margin-bottom:30px;
+    filter:drop-shadow(0 22px 48px rgba(95,183,63,.22));
+    opacity:0;animation:rise .9s .05s forwards}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;opacity:0;animation:rise .9s .12s forwards}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,6.6vw,5rem);line-height:1.03;letter-spacing:-.02em;max-width:16ch;opacity:0;animation:rise 1s .26s forwards}
+  h1 em{font-style:italic;color:transparent;background:linear-gradient(100deg,var(--gold-a),var(--gold-b) 55%,var(--gold-c));-webkit-background-clip:text;background-clip:text}
+  .lede{margin-top:30px;max-width:56ch;font-size:1.12rem;color:#cfcfd6;opacity:0;animation:rise 1s .44s forwards}
+  .creed{margin-top:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);opacity:0;animation:rise 1s .58s forwards}
+
+  .lbl{display:flex;align-items:center;gap:16px;margin:0 0 34px;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+  section{padding:5vh 0}
+
+  .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-decoration:none;border-radius:10px;padding:12px 20px;transition:transform .3s,border-color .3s}
+  .btn-primary{background:linear-gradient(100deg,var(--gold-a),var(--gold-b) 60%,var(--gold-c));color:#070602;font-weight:600}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.35)}
+  .btn-ghost span{transition:transform .3s}
+  .btn-ghost:hover span{transform:translateX(5px)}
+  .status{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+  /* La pieza central: el cocodrilo escribe */
+  .narra{border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
+    display:grid;gap:0}
+  @media(min-width:820px){.narra{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .narra .texto{padding:40px 38px}
+  .narra h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:-.01em}
+  .narra h2 em{font-style:italic;color:var(--croc)}
+  .narra p{margin-top:18px;color:#bdbdc6;font-size:1.02rem;max-width:46ch}
+  .cita{margin-top:26px;border-left:2px solid var(--gold-c);padding:4px 0 4px 18px;
+    font-family:var(--display);font-style:italic;font-size:1.05rem;color:#dcdbd6;line-height:1.55}
+  .cita small{display:block;margin-top:10px;font-family:var(--mono);font-style:normal;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .narra .foto{padding:34px 38px 38px;display:flex;justify-content:center}
+  @media(min-width:820px){.narra .foto{padding:38px}}
+  .tel{width:100%;max-width:290px;border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 30px 70px -28px rgba(0,0,0,.95);display:block}
+
+  .grid{display:grid;gap:22px}
+  @media(min-width:760px){.grid.dos{grid-template-columns:1fr 1fr}}
+  .card{position:relative;border:1px solid var(--line);border-radius:18px;padding:30px 28px;background:linear-gradient(180deg,rgba(255,255,255,.022),transparent);overflow:hidden;transition:border-color .4s,transform .4s}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold-a),var(--gold-b),var(--gold-c));opacity:.5;transition:opacity .4s,width .4s}
+  .card:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .card:hover::before{opacity:1;width:5px}
+  .card h3{font-family:var(--display);font-weight:500;font-size:1.4rem;letter-spacing:-.01em}
+  .card p{margin-top:13px;color:#bdbdc6;font-size:.97rem}
+
+  .video{display:flex;justify-content:center}
+  .video video{width:100%;max-width:300px;border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 30px 70px -28px rgba(0,0,0,.95);display:block;background:#050507}
+  .video-pie{margin-top:18px;text-align:center;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .tiras{display:grid;gap:20px;grid-template-columns:1fr}
+  @media(min-width:700px){.tiras{grid-template-columns:repeat(3,1fr)}}
+  .tira{text-align:center}
+  .tira img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 26px 60px -30px rgba(0,0,0,.95)}
+  .tira span{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  .plan{border-top:1px solid var(--line);padding:7vh 0}
+  .plan p{max-width:60ch;font-size:1.1rem;color:#d6d6dc}
+  .plan .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 38px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+  .plan .meta b{color:var(--ink);font-weight:400}
+
+  footer{border-top:1px solid var(--line);padding:46px 0 70px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  footer .who{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+  footer .links{display:flex;gap:24px;flex-wrap:wrap}
+  footer a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-decoration:none;transition:color .3s}
+  footer a:hover{color:var(--ink)}
+
+  @keyframes rise{to{opacity:1;transform:none}}
+  .hero-logo,.eyebrow,h1,.lede,.creed{transform:translateY(14px)}
+  @media(max-width:560px){.card{padding:26px 22px}header{padding:5vh 0 4vh}.btn{flex:1;justify-content:center}.narra .texto{padding:32px 26px}.narra .foto{padding:0 26px 32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a class="brand" href="https://damiantorresr.github.io">Laboratorios Zorion</a>
+    <a class="back" href="https://damiantorresr.github.io">&larr; All products</a>
+  </nav>
+
+  <header>
+    <img class="hero-logo" src="img/justixchef_logo.png" alt="JustixChef — a crocodile chef">
+    <div class="eyebrow">Android &middot; Coming to Play Store</div>
+    <h1>The crocodile <em>writes the recipe</em>.</h1>
+    <p class="lede">Tell him what you have. A native C++ engine picks which of twenty-one
+    perspectives the dish will be reasoned from &mdash; never the same one twice &mdash; and Justix
+    Chef writes it himself, in your language, down to the gram and the minute.</p>
+    <p class="creed">Native engine &middot; eleven languages &middot; your recipe book never leaves your phone.</p>
+    <div class="actions">
+      <span class="status">Coming to Play Store</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="narra">
+      <div class="texto">
+        <h2>Not a recipe. <em>A cook with a voice.</em></h2>
+        <p>Most recipe apps hand you a list. Justix Chef hands you a dish someone cooked
+        &mdash; a crocodile with opinions about heat, patience and what ruins a chickpea. The
+        persona is not decoration: it is the thing that makes the instructions stick.</p>
+        <p>And he tells you what he decided before he starts. Every recipe opens with the
+        perspective the engine chose, in plain sight, so you know why this stew and not another.</p>
+        <div class="cita">
+          &ldquo;Aggressive boiling will rupture the exterior of the legumes before the interior
+          starches can fully soften.&rdquo;
+          <small>From a real recipe &mdash; step 3, Andean chickpea stew</small>
+        </div>
+      </div>
+      <div class="foto">
+        <img class="tel" src="img/receta.jpg" alt="A recipe written by Justix Chef, with ingredients in grams and milliliters">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lbl">What it does</div>
+    <div class="grid dos">
+
+      <div class="card">
+        <h3>Two ways in</h3>
+        <p>Give him two or three ingredients and a style, and he builds a dish around them. Or
+        declare everything you actually have in the kitchen, and he cooks with that and nothing
+        else &mdash; he will not invent an ingredient you do not own.</p>
+      </div>
+
+      <div class="card">
+        <h3>The engine picks the angle</h3>
+        <p>Twenty-one cooking perspectives, chosen by a C++ engine running on the phone, not by a
+        random number. Ask twice for the same ingredients and the two recipes are genuinely
+        different &mdash; not a reworded copy.</p>
+      </div>
+
+      <div class="card">
+        <h3>Grams, millilitres, minutes</h3>
+        <p>No &ldquo;a splash of oil&rdquo; and no &ldquo;until done&rdquo;. Quantities are exact,
+        temperatures are numbers, and each step says <em>why</em> it is done that way.</p>
+      </div>
+
+      <div class="card">
+        <h3>Four kitchens</h3>
+        <p>Michelin, traditional, pastry and drinks. Each one changes the physics the recipe is
+        reasoned from, not just the adjectives it uses.</p>
+      </div>
+
+      <div class="card">
+        <h3>Eleven languages</h3>
+        <p>Interface and recipe, in the language you pick &mdash; Spanish, English, Portuguese,
+        German, French, Italian, Chinese, Japanese, Russian, Hindi, Korean. Translated once and
+        kept on the device, so it costs nothing after the first time.</p>
+      </div>
+
+      <div class="card">
+        <h3>Your recipe book is yours</h3>
+        <p>Saved recipes live in your phone's private storage. Not on our servers &mdash; we do not
+        have any. No account, no sign-up, no password.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="lbl">Twenty-three seconds of it</div>
+    <div class="video">
+      <video controls playsinline preload="metadata"
+             poster="img/receta_poster.jpg"
+             src="img/receta.mp4"></video>
+    </div>
+    <div class="video-pie">One recipe, start to finish &middot; recorded on a phone, not staged</div>
+  </section>
+
+  <section>
+    <div class="lbl">On the phone</div>
+    <div class="tiras">
+      <div class="tira">
+        <img src="img/bienvenida.jpg" alt="Welcome screen with eleven language flags">
+        <span>Pick a language, once</span>
+      </div>
+      <div class="tira">
+        <img src="img/idiomas.jpg" alt="Language menu open over the two cooking modes">
+        <span>Switch it any time</span>
+      </div>
+      <div class="tira">
+        <img src="img/receta.jpg" alt="A finished recipe with exact quantities">
+        <span>The dish, written out</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan">
+    <div class="lbl">How it is sold</div>
+    <p>Six recipes free, with no card and no sign-up &mdash; enough to find out whether the cook is
+    any good. After that, a monthly subscription through Google Play gives you 130 recipes per
+    cycle, which is more than four a day.</p>
+    <p style="margin-top:16px">If you stop paying you <strong style="color:var(--ink);font-weight:400">keep your
+    entire recipe book</strong>. You simply stop creating new ones.</p>
+    <div class="meta">
+      <span>Free: <b>6 recipes</b></span>
+      <span>Subscription: <b>130 per cycle</b></span>
+      <span>Billing: <b>Google Play</b></span>
+      <span>Account required: <b>none</b></span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://damiantorresr.github.io/justixchef-privacy/">Privacy policy</a>
+      <a class="btn btn-ghost" href="https://damiantorresr.github.io">Back to the lab <span>&rarr;</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who">Alex Dami&aacute;n Torres Robalino &middot; Laboratorios Zorion &middot; &copy; 2026</div>
+    <div class="links">
+      <a href="https://damiantorresr.github.io">Zorion</a>
+      <a href="https://damiantorresr.github.io/justixchef-privacy/">Privacy</a>
+      <a href="mailto:laboratorioszorion@gmail.com">Contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
